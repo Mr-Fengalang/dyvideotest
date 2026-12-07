@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#000; overflow:hidden; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+         -webkit-font-smoothing:antialiased; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+  #bg { position:absolute; inset:0; }
+  #scenes { position:absolute; inset:0; }
+  .scene { position:absolute; inset:0; opacity:0; }
+  #kicker { position:absolute; left:64px; top:112px; font-size:34px; letter-spacing:.14em;
+            font-weight:600; opacity:.62; }
+  #src { position:absolute; left:64px; right:64px; bottom:660px; font-size:27px; line-height:1.5;
+         opacity:0; letter-spacing:.02em; }
+  #cap { position:absolute; left:64px; right:64px; bottom:400px; text-align:center;
+         font-size:44px; line-height:1.42; font-weight:700; letter-spacing:.01em; }
+  #cap span { opacity:.34; }
+  #cap span.on { opacity:1; }
+  #cap span.hit { opacity:1; }
+  #prog { position:absolute; left:0; top:0; height:6px; width:0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="scenes"></div>
+  <div id="kicker"></div>
+  <div id="src"></div>
+  <div id="cap"></div>
+  <div id="prog"></div>
+</div>
+<script>window.SB = /*__SB_JSON__*/ null;</script>
+<script>/*__ENGINE_JS__*/</script>
+<script>/*__SCENES_JS__*/</script>
+<script>
+  // 视口可能不是 1080x1920（预览用 540x960 更快），把舞台整体缩放到视口，坐标仍按 1080x1920 写
+  (function () {
+    var st = document.getElementById('stage');
+    function fit() {
+      var s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+      st.style.transformOrigin = '0 0';
+      st.style.transform = s === 1 ? '' : 'scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit); fit();
+    document.fonts.ready.then(function () {
+      fit();
+      if (typeof boot === 'function') {
+        boot();
+        window.render(0);
+        window.DUR = (window.SB && +window.SB.duration) || 0;   // Lemo readcheck/video.mjs 要求正数
+        window.ready = window.READY = true;                     // render.py 认 ready，Lemo 工具认 READY
+      }
+    });
+  })();
+</script>
+</body>
+</html>

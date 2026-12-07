@@ -1,0 +1,47 @@
+{
+  "style": "midnight-grid",
+  "kicker": "两性健康 · 有实验的那种",
+  "scenes": [
+    {"id": "S1", "type": "hook", "at": "L1", "end": "L2s", "ty": 660, "size": 118,
+     "badge": "有脑电记录的那种", "lines": ["手能替人扛痛"], "emphasis": ["扛", "痛"]},
+
+    {"id": "S2", "type": "bigshot", "at": "L2", "end": "L3s", "ty": 520, "size": 300,
+     "value": 16, "unit": "人", "fill": 1.4,
+     "label": "被试：全是已婚女性", "sub": "躺在磁共振里，手腕接上电极，随时可能被电一下",
+     "src": "Coan, Schaefer & Davidson 2006 · Psychological Science"},
+
+    {"id": "S3", "type": "chips", "at": "L3", "end": "L4s", "ty": 700, "h": 340, "pulse": 0,
+     "items": [{"k": "丈夫的手", "m": "A 组", "state": "on"},
+               {"k": "陌生男人的手", "m": "B 组", "state": "half"},
+               {"k": "谁也不握", "m": "对照", "state": "off"}]},
+
+    {"id": "S4", "type": "list", "at": "L4", "end": "L5s", "ty": 560, "pitch": 210, "size": 58,
+     "items": [{"k": "握丈夫的手", "tag": "降得最多", "bar": 0.92},
+               {"k": "握陌生男人的手", "tag": "降得有限", "bar": 0.34},
+               {"k": "谁也不握", "tag": "基准", "bar": 0.06}]},
+
+    {"id": "S5", "type": "timeline", "at": "L5", "end": "L6s", "ty": 900, "fill": 1.3,
+     "marks": [{"big": "关系一般", "k": "脑区降得少", "pos": 0.0, "up": true, "color": "#7f8ea8"},
+               {"big": "关系很好", "k": "脑区降得多", "pos": 1.0, "up": false}]},
+
+    {"id": "S6", "type": "citation", "at": "L6", "end": "L7s", "ty": 700,
+     "big": "2018", "study": "握手时，两人脑电同步",
+     "journal": "Goldstein et al. · PNAS", "meta": "20对情侣戴脑电帽"},
+
+    {"id": "S7", "type": "wave", "at": "L7", "end": "L8s", "ty": 560, "h": 620, "amp": 96, "freq": 1.05,
+     "a": "她", "b": "他", "sync_at": 0.30, "sync_label": "alpha-mu 频段同步",
+     "note": "同步越强，她说不疼了"},
+
+    {"id": "S8", "type": "versus", "at": "L8", "end": "L9s", "ty": 620, "h": 620, "strike_at": 0.45,
+     "left": {"tag": "常见误读", "k": "牵手对谁都能止痛", "s": "研究没这么说"},
+     "right": {"tag": "实际样本", "k": "16 名已婚女性", "s": "同质：白人 · 中产 · 关系很好"}},
+
+    {"id": "S9", "type": "steps", "at": "L9", "end": "L10s", "ty": 620, "pitch": 300,
+     "items": [{"k": "先握住他的手", "s": "别讲道理，也别问多疼"},
+               {"k": "疼得厉害去医院", "s": "接触不能代替检查用药"}]},
+
+    {"id": "S10", "type": "cta", "at": "L10", "end": "end", "ty": 720,
+     "q": "下一次，你先伸手", "follow": "评论区说说你被谁的手安抚过",
+     "disclaimer": "本视频为科普信息，不构成诊疗建议"}
+  ]
+}

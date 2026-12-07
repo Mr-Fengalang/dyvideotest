@@ -1,0 +1,213 @@
+{
+ "style": "midnight-grid",
+ "kicker": "两性健康 · 有实验的那种",
+ "scenes": [
+  {
+   "id": "S1",
+   "type": "hook",
+   "at": "L1",
+   "end": "L2s",
+   "ty": 680,
+   "size": 115,
+   "badge": "男性连查都查不了",
+   "lines": [
+    "HPV 感染率",
+    "85%"
+   ],
+   "emphasis": [
+    "85",
+    "%"
+   ]
+  },
+  {
+   "id": "S2",
+   "type": "bigshot",
+   "at": "L2",
+   "end": "L3s",
+   "ty": 580,
+   "size": 280,
+   "value": 85,
+   "unit": "%",
+   "from": 0,
+   "dec": 0,
+   "fill": 1.5,
+   "label": "一生会感染 HPV",
+   "sub": "男性携带率约 31%",
+   "src": "CDC 流行病学数据"
+  },
+  {
+   "id": "S3",
+   "type": "gauge",
+   "at": "L3",
+   "end": "L4s",
+   "ty": 620,
+   "value": 90,
+   "from": 0,
+   "fill": 1.2,
+   "r": 240,
+   "low_is_good": false,
+   "label": "两年内自愈",
+   "note": "免疫系统清除"
+  },
+  {
+   "id": "S4",
+   "type": "timeline",
+   "at": "L4",
+   "end": "L5s",
+   "ty": 880,
+   "fill": 1.4,
+   "marks": [
+    {
+     "big": "感染",
+     "k": "多数两年内清除",
+     "pos": 0.0,
+     "up": true,
+     "color": "#7f8ea8"
+    },
+    {
+     "big": "持续感染",
+     "k": "少数才走到这",
+     "pos": 0.5,
+     "up": false,
+     "color": "#d4a259"
+    },
+    {
+     "big": "15–20 年",
+     "k": "拖成宫颈癌",
+     "pos": 1.0,
+     "up": true,
+     "color": "#e74c3c"
+    }
+   ],
+   "src": "WHO 口径 · 中国共识 10–20 年"
+  },
+  {
+   "id": "S5",
+   "type": "versus",
+   "at": "L5",
+   "end": "L6s",
+   "ty": 640,
+   "h": 460,
+   "strike_at": 0.3,
+   "left": {
+    "tag": "误区",
+    "k": "人人都该查 HPV",
+    "s": "男性无获批筛查手段"
+   },
+   "right": {
+    "tag": "事实",
+    "k": "美国 CDC 不给男性查",
+    "s": "没有获批的常规手段"
+   },
+   "src": "美国 CDC 公开指南"
+  },
+  {
+   "id": "S6",
+   "type": "bigshot",
+   "at": "L6",
+   "end": "L7s",
+   "ty": 540,
+   "size": 260,
+   "value": 88,
+   "unit": "%",
+   "from": 0,
+   "dec": 0,
+   "fill": 1.6,
+   "label": "17 岁前打疫苗",
+   "sub": "浸润性宫颈癌风险下降",
+   "src": "Lei 2020 · NEJM · 瑞典 167 万人"
+  },
+  {
+   "id": "S7",
+   "type": "chips",
+   "at": "L7",
+   "end": "L8s",
+   "ty": 720,
+   "h": 350,
+   "pulse": -1,
+   "items": [
+    {
+     "k": "打疫苗前",
+     "m": "不用检测",
+     "state": "on"
+    },
+    {
+     "k": "打疫苗后",
+     "m": "仍要筛查",
+     "state": "on"
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "type": "list",
+   "at": "L8",
+   "end": "L9s",
+   "ty": 580,
+   "pitch": 200,
+   "size": 56,
+   "items": [
+    {
+     "k": "伴侣共享同型 HPV",
+     "v": "25.5%",
+     "bar": 0.26
+    },
+    {
+     "k": "双方阳性时型别相同",
+     "v": "63.2%",
+     "bar": 0.63
+    }
+   ],
+   "src": "Burchell et al. 2011 · Journal of Infectious Diseases"
+  },
+  {
+   "id": "S9",
+   "type": "versus",
+   "at": "L9",
+   "end": "L10s",
+   "ty": 660,
+   "h": 440,
+   "strike_at": 0.25,
+   "left": {
+    "tag": "谎言",
+    "k": "转阴产品能清除",
+    "s": "没有疗效依据"
+   },
+   "right": {
+    "tag": "真相",
+    "k": "没有药物能清除",
+    "s": "只能靠免疫系统"
+   }
+  },
+  {
+   "id": "S10",
+   "type": "steps",
+   "at": "L10",
+   "end": "end",
+   "ty": 620,
+   "pitch": 280,
+   "items": [
+    {
+     "no": 1,
+     "k": "女性按年龄定期筛查",
+     "s": "按照指南时间节点做检查"
+    },
+    {
+     "no": 2,
+     "k": "有异常去正规医院",
+     "s": "别买转阴产品"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "type": "cta",
+   "at": "end",
+   "end": "end",
+   "ty": 760,
+   "q": "定期筛查，别信转阴",
+   "follow": "评论区说说你听过的 HPV 谣言",
+   "disclaimer": "本视频为科普信息，不构成诊疗建议"
+  }
+ ]
+}

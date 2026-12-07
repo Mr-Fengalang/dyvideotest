@@ -1,0 +1,38 @@
+﻿Title: 
+
+URL Source: https://docs.aitoearn.ai/zh/help/social-platforms/563-using-douyin-with-aitoearn.md
+
+Published Time: Sat, 05 Dec 2026 19:28:15 GMT
+
+Markdown Content:
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.aitoearn.ai/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# 在 Aitoearn 中使用抖音
+
+> 抖音是中国最大的短视频平台，拥有庞大的用户群体和强大的算法推荐机制。通过 Aitoearn，您可以高效管理抖音内容创作和发布。
+
+## 可用能力
+
+| **发布** | **分析** | **互动** |
+| - | - | - |
+| ✓ | ✓ | ✓ |
+
+## 内容发布要求
+
+| 内容 | 纯文字 | 图片 | 视频 |
+| - | - | - | - |
+| 支持情况 | ✖️ | ✓ | ✓ |
+
+| 分类 | 图文笔记 | 视频笔记 |
+| - | - | - |
+| **支持格式** | 图片：JPG、JPEG、PNG、BMP | 视频：MP4、AVI、MKV、MOV |
+| **数量限制** | 最多 12 张图片 | 每条内容最多 1 个视频 |
+| **时长限制** | N/A | 单个视频最长 3600 秒（60 分钟） |
+| **文件大小** | 单张图片最大 20MB | 单个视频最大 1GB |
+| **文本说明** | 标题最多 30 个字符，正文和总文本长度最多 1000 个字符 | 标题最多 30 个字符，正文和总文本长度最多 1000 个字符 |
+
+
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
+

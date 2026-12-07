@@ -1,0 +1,208 @@
+{
+ "style": "data-folk",
+ "kicker": "两性健康·有数据",
+ "scenes": [
+  {
+   "id": "S1",
+   "type": "hook",
+   "at": "L1",
+   "end": "L2s",
+   "ty": 660,
+   "size": 115,
+   "badge": "失败率实测",
+   "lines": [
+    "安全期",
+    "体外排精"
+   ],
+   "emphasis": [
+    "安",
+    "体"
+   ]
+  },
+  {
+   "id": "S2",
+   "type": "bars",
+   "at": "L2",
+   "end": "L3s",
+   "ty": 580,
+   "pitch": 200,
+   "max": 1,
+   "unit": "%",
+   "dec": 1,
+   "rows": [
+    {
+     "k": "皮下埋植",
+     "v": 0.1,
+     "color": "#4ade80"
+    },
+    {
+     "k": "宫内节育器",
+     "v": 0.8,
+     "color": "#60a5fa"
+    }
+   ],
+   "src": "Trussell 2011 · Contraception"
+  },
+  {
+   "id": "S3",
+   "type": "bars",
+   "at": "L3",
+   "end": "L4s",
+   "ty": 580,
+   "pitch": 200,
+   "max": 15,
+   "unit": "%",
+   "dec": 0,
+   "rows": [
+    {
+     "k": "短效药",
+     "v": 7,
+     "color": "#fbbf24"
+    },
+    {
+     "k": "避孕套",
+     "v": 13,
+     "color": "#fb923c"
+    }
+   ],
+   "src": "Trussell 2011 · Contraception"
+  },
+  {
+   "id": "S4",
+   "type": "bars",
+   "at": "L4",
+   "end": "L5s",
+   "ty": 580,
+   "pitch": 200,
+   "max": 25,
+   "unit": "%",
+   "dec": 0,
+   "rows": [
+    {
+     "k": "体外排精",
+     "v": 20,
+     "color": "#f87171"
+    },
+    {
+     "k": "安全期类",
+     "v": 24,
+     "color": "#ef4444"
+    }
+   ],
+   "src": "Trussell 2011 · Contraception"
+  },
+  {
+   "id": "S5",
+   "type": "citation",
+   "at": "L5",
+   "end": "L6s",
+   "ty": 620,
+   "big": "1995",
+   "study": "受孕窗口就6天",
+   "journal": "Wilcox et al. · NEJM",
+   "meta": "221 周期跟踪 / 单中心"
+  },
+  {
+   "id": "S6",
+   "type": "list",
+   "at": "L6",
+   "end": "L7s",
+   "ty": 560,
+   "pitch": 220,
+   "size": 56,
+   "items": [
+    {
+     "k": "卵泡期波动",
+     "v": "5.2 天",
+     "tag": "同一人",
+     "bar": 0.68
+    },
+    {
+     "k": "无排卵周期",
+     "v": "17%",
+     "tag": "检出率",
+     "bar": 0.17
+    }
+   ],
+   "src": "Bull et al. 2024 · 生殖健康"
+  },
+  {
+   "id": "S7",
+   "type": "versus",
+   "at": "L7",
+   "end": "L8s",
+   "ty": 620,
+   "h": 420,
+   "strike_at": 0.5,
+   "left": {
+    "tag": "有研究",
+    "k": "41% 检出精子",
+    "s": "射精前液"
+   },
+   "right": {
+    "tag": "也有研究",
+    "k": "只有 12.9%",
+    "s": "证据打架"
+   }
+  },
+  {
+   "id": "S8",
+   "type": "bigshot",
+   "at": "L8",
+   "end": "L9s",
+   "ty": 540,
+   "size": 280,
+   "value": 0,
+   "unit": "项",
+   "fill": 1.2,
+   "label": "高质量研究",
+   "sub": "53项研究，0项高质量",
+   "src": "Langston et al. 2018 · 系统综述"
+  },
+  {
+   "id": "S9",
+   "type": "gauge",
+   "at": "L9",
+   "end": "L10s",
+   "ty": 600,
+   "r": 240,
+   "value": 1.5,
+   "from": 0,
+   "fill": 1.4,
+   "low_is_good": false,
+   "label": "紧急避孕 120h 内",
+   "note": "肥胖者失败风险 ×4.41",
+   "src": "Glasier et al. 2010 · Lancet"
+  },
+  {
+   "id": "S10",
+   "type": "steps",
+   "at": "L10",
+   "end": "L10e",
+   "ty": 620,
+   "pitch": 300,
+   "items": [
+    {
+     "no": 1,
+     "k": "别自己赌失败率",
+     "s": "去计划生育或生殖健康门诊"
+    },
+    {
+     "no": 2,
+     "k": "让医生帮你选",
+     "s": "适合你的避孕方式"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "type": "cta",
+   "at": "L10e",
+   "end": "end",
+   "ty": 720,
+   "q": "别赌概率",
+   "follow": "评论区说说你用什么避孕方式",
+   "disclaimer": "本视频为科普信息，不构成诊疗建议"
+  }
+ ]
+}
