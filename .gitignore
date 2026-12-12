@@ -1,4 +1,4 @@
-﻿# ---- 环境与依赖：体积大、可重建、属第三方 ----
+# ---- 环境与依赖：体积大、可重建、属第三方 ----
 .venv/
 __pycache__/
 *.pyc
@@ -45,3 +45,9 @@ jp*.png
 jiang2002*
 *.pdf
 *.txt.gz
+# 核查子智能体从论文 PDF 抽出来的全文文本（同样是版权材料，12-13 bidding 差点被提交）
+out/**/*.pdf.txt
+out/bidding/empiricalbasis.txt
+out/bidding/gottman1998jfp.txt
+out/bidding/navarra_bids.txt
+out/*/pdf/

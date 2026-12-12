@@ -1,0 +1,280 @@
+{
+ "style": "gold-dust",
+ "kicker": "关系科学 · 实证派",
+ "scenes": [
+  {
+   "id": "S1",
+   "type": "hook",
+   "at": "L1",
+   "end": "L2s",
+   "ty": 660,
+   "size": 104,
+   "badge": "谣言粉碎",
+   "lines": [
+    "86%和33%查无",
+    "论文里根本找不到"
+   ],
+   "emphasis": [
+    "查无"
+   ]
+  },
+  {
+   "id": "S2",
+   "type": "list",
+   "at": "L2",
+   "end": "L3s",
+   "ty": 520,
+   "pitch": 170,
+   "size": 56,
+   "items": [
+    {
+     "k": "被理解",
+     "v": "感到对方看懂了我",
+     "tag": "三件缺一不可"
+    },
+    {
+     "k": "被肯定",
+     "v": "感到我的事重要"
+    },
+    {
+     "k": "被在乎",
+     "v": "感到对方站在我这边",
+     "tag": "学界叫PPR"
+    }
+   ],
+   "src": "Reis, Clark & Holmes 2004 · Handbook of Relationship Study"
+  },
+  {
+   "id": "S3",
+   "type": "chips",
+   "at": "L3",
+   "end": "L4s",
+   "ty": 740,
+   "h": 340,
+   "pulse": 0,
+   "items": [
+    {
+     "k": "接住",
+     "m": "主动建设",
+     "state": "on"
+    },
+    {
+     "k": "听见",
+     "m": "被动建设",
+     "state": "off"
+    },
+    {
+     "k": "扫兴",
+     "m": "主动破坏",
+     "state": "off"
+    },
+    {
+     "k": "走神",
+     "m": "被动破坏",
+     "state": "off"
+    }
+   ],
+   "src": "Gable, Reis, Impett & Asher 2004 · JPSP 87(2)"
+  },
+  {
+   "id": "S4",
+   "type": "citation",
+   "at": "L4",
+   "end": "L5s",
+   "ty": 700,
+   "big": "1994",
+   "study": "大学生日常日记2项",
+   "journal": "Langston, JPSP 1994",
+   "meta": "结局是当天情绪，不是婚姻",
+   "src": "Langston 1994 · JPSP 67(6):1112-1125"
+  },
+  {
+   "id": "S5",
+   "type": "versus",
+   "at": "L5",
+   "end": "L6s",
+   "ty": 540,
+   "h": 400,
+   "strike_at": 0.4,
+   "left": {
+    "tag": "聊感受",
+    "k": "更能预测亲密",
+    "s": "当晚记录"
+   },
+   "right": {
+    "tag": "聊事实",
+    "k": "效果弱一些",
+    "s": "同一批互动"
+   },
+   "src": "Laurenceau, Barrett & Pietromonaco 1998 · JPSP 74(5)"
+  },
+  {
+   "id": "S6",
+   "type": "bigshot",
+   "at": "L6",
+   "end": "L7s",
+   "ty": 540,
+   "size": 300,
+   "value": 99,
+   "unit": "对",
+   "from": 0,
+   "fill": 2.5,
+   "label": "乳腺癌夫妻电子日记",
+   "sub": "连续记录7到10天",
+   "src": "Otto, Laurenceau, Siegel & Belcher 2015 · J Fam Psych"
+  },
+  {
+   "id": "S7",
+   "type": "citation",
+   "at": "L7",
+   "end": "L8s",
+   "ty": 720,
+   "big": "550",
+   "study": "对中国夫妻横断自评",
+   "journal": "Yuan, Front Psych 2022",
+   "meta": "28个省，只有妻子侧同时关联双方",
+   "src": "Yuan, Fan & Leng 2022 · Frontiers in Psychology 12:787899"
+  },
+  {
+   "id": "S8",
+   "type": "list",
+   "at": "L8",
+   "end": "L9s",
+   "ty": 520,
+   "pitch": 170,
+   "size": 56,
+   "items": [
+    {
+     "k": "日常沟通",
+     "v": "预测后续婚姻质量",
+     "tag": "单向"
+    },
+    {
+     "k": "婚姻质量",
+     "v": "不反向预测沟通",
+     "tag": "反过来不成立"
+    },
+    {
+     "k": "丈夫一侧",
+     "v": "间接路径更明显",
+     "tag": "3个年度波次"
+    }
+   ],
+   "src": "Li, Cao, Zhou et al. 2018 · J Family Psychology 32(6)"
+  },
+  {
+   "id": "S9",
+   "type": "bars",
+   "at": "L9",
+   "end": "L10s",
+   "ty": 600,
+   "pitch": 190,
+   "unit": "",
+   "max": 0.35,
+   "dec": 2,
+   "rows": [
+    {
+     "k": "回应性-睡眠",
+     "v": 0.19,
+     "label": "显著相关",
+     "color": "#e8b64c"
+    },
+    {
+     "k": "支持-睡眠",
+     "v": 0.03,
+     "label": "不显著",
+     "color": "#6f7683"
+    },
+    {
+     "k": "冲突-睡眠",
+     "v": 0.17,
+     "label": "显著",
+     "color": "#c9764a"
+    }
+   ],
+   "src": "Wang et al. 2025 · Sleep Med Rev · 62项研究43860人"
+  },
+  {
+   "id": "S10",
+   "type": "steps",
+   "at": "L10",
+   "end": "L11s",
+   "ty": 640,
+   "pitch": 290,
+   "items": [
+    {
+     "no": 1,
+     "k": "接话不等于长寿药",
+     "s": "β=-0.04，效应极小"
+    },
+    {
+     "no": 2,
+     "k": "相关不等于因果",
+     "s": "1208人跟了20年"
+    }
+   ],
+   "src": "Stanton et al. 2019 · Psychosomatic Medicine 81(1):7-15"
+  },
+  {
+   "id": "S11",
+   "type": "timeline",
+   "at": "L11",
+   "end": "L12s",
+   "ty": 920,
+   "fill": 1.4,
+   "marks": [
+    {
+     "big": "130对",
+     "k": "冲突谈话",
+     "pos": 0.15,
+     "up": true
+    },
+    {
+     "big": "124对",
+     "k": "头3分钟",
+     "pos": 0.45,
+     "up": false
+    },
+    {
+     "big": "95对",
+     "k": "86%判对",
+     "pos": 0.75,
+     "up": true,
+     "color": "#e8b64c"
+    }
+   ],
+   "src": "Gottman 1998 / Carrère 1999 / Carrère 2000 · 三项独立分析"
+  },
+  {
+   "id": "S12",
+   "type": "steps",
+   "at": "L12",
+   "end": "L13s",
+   "ty": 620,
+   "pitch": 260,
+   "items": [
+    {
+     "no": 1,
+     "k": "怀疑有问题去医院",
+     "s": "法律要求咨询师建议就诊"
+    },
+    {
+     "no": 2,
+     "k": "撑不住打12356",
+     "s": "全国统一心理援助热线"
+    }
+   ],
+   "src": "《精神卫生法》第二十三条 · 国卫医政函〔2024〕259号"
+  },
+  {
+   "id": "S13",
+   "type": "cta",
+   "at": "L13",
+   "end": "end",
+   "ty": 720,
+   "q": "你上一次分享好消息",
+   "follow": "评论区聊聊对方怎么接的",
+   "disclaimer": "本视频为科普信息，不构成诊疗建议"
+  }
+ ]
+}

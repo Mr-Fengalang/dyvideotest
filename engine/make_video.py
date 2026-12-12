@@ -67,6 +67,14 @@ def need(path, what):
     return path
 
 
+def _stale(sources, target):
+    """增量判断：任一源文件比产物新（或产物不存在）就该重做这一步。"""
+    if not os.path.exists(target):
+        return True
+    mt = os.path.getmtime(target)
+    return any(os.path.exists(s) and os.path.getmtime(s) > mt for s in sources)
+
+
 HALF2FULL = {',': '，', ';': '；', ':': '：', '?': '？', '!': '！', '(': '（', ')': '）'}
 
 
@@ -226,8 +234,11 @@ def main():
         sys.exit('✗ 文案体检未通过，先改 ' + cp + ' 或 ' + brief)
 
     # 3 配音（必须在分镜前：分镜要按实测时间切）
+    #    旧写法是「timing.json 存在就跳过」，于是改了 copy.json 重跑时会拿**上一版配音**，
+    #    成片念的和 copy.json/发布卡片写的对不上（2026-12-13 stonewall 实测踩到）。
+    #    现在按增量构建判断：源文件比产物新就重做。
     tm = os.path.join(d, 'audio', 'timing.json')
-    if do('audio') and not (os.path.exists(tm) and not a.force):
+    if do('audio') and (a.force or _stale([cp, brief], tm)):
         print('③ 配音（%s）…' % ('Kokoro 离线，逐句时长精确' if a.backend == 'kokoro' else 'edge-tts 整段合成 + 逐句时间戳'), flush=True)
         bargs = ['--backend', a.backend, '--rate', a.rate]
         if a.voice:
@@ -239,9 +250,11 @@ def main():
 
     # 4 分镜
     sb = os.path.join(d, 'storyboard.json')
-    if do('board') and not (os.path.exists(sb) and not a.force):
+    if do('board') and (a.force or _stale([cp, tm], sb)):
         print('④ 写分镜（Claude + 静态体检）…', flush=True)
-        run([PY, os.path.join(HERE, 'claude_board.py'), d, '--model', a.model], show=True)
+        # claude_board.py 自己有 --force 闸门（L52/L64：storyboard.json 存在就退出），
+        # 不转发的话 make_video 的 --force 到这一步必炸（2026-12-13 bidding 第二轮实测）
+        run([PY, os.path.join(HERE, 'claude_board.py'), d, '--model', a.model] + force, show=True)
     need(sb, '分镜 storyboard.json')
     # brief.json 的 style 优先：分镜是 Claude 写的，它会自己挑风格（2026-12-07 cycling 挑了 neon-hp，与 brief 的 steel 不符）
     try:
@@ -357,13 +370,25 @@ def main():
         '\n'.join(l['text'] for l in copy['lines'])
     rpt = os.path.join(d, '合规报告.txt')
     if do('scan') and os.path.exists(PRECHECK):
-        print('⑩ 发布前合规预检…', flush=True)
-        r = subprocess.run([PY, PRECHECK, '--file', cp, '--industry', 'medical', '--context', '24'],
-                           capture_output=True, text=True, encoding='utf-8', errors='replace', env=ENV)
-        io.open(rpt, 'w', encoding='utf-8').write((r.stdout or '') + (r.stderr or ''))
-        print((r.stdout or '')[-1200:], flush=True)
-        if r.returncode != 0:
-            print('⚠ 合规预检非零退出（%d），报告见 %s —— 人工看过再发' % (r.returncode, rpt))
+        # 2026-12-13：原来只扫 copy.json，屏上文字（storyboard.json）从来没进过合规闸门——
+        # 而「诊断/治疗」这类词最容易只出现在屏上标签里。两份都扫，报告合并写进同一个文件。
+        print('⑩ 发布前合规预检（旁白 copy.json + 屏上 storyboard.json 两份）…', flush=True)
+        parts = []
+        for tag, path in (('copy.json', cp), ('storyboard.json', sb)):
+            if not os.path.exists(path):
+                continue
+            r = subprocess.run([PY, PRECHECK, '--file', path, '--industry', 'medical', '--context', '24'],
+                               capture_output=True, text=True, encoding='utf-8', errors='replace', env=ENV)
+            parts.append('===== %s =====\n%s%s' % (tag, r.stdout or '', r.stderr or ''))
+            if r.returncode != 0:
+                parts.append('⚠ %s 预检非零退出（%d）' % (tag, r.returncode))
+        report = '\n'.join(parts)
+        io.open(rpt, 'w', encoding='utf-8').write(report)
+        print(report[-1600:], flush=True)
+        hard = re.findall(r'^\|\s*(极高|高)\s*\|.*$', report, re.M)
+        if hard:
+            print('⚠⚠ 合规预检命中「极高/高」%d 处 —— 按 手册.md 这条不许直接发，改写后重跑第⑩步'
+                  % len(hard), flush=True)
 
     # 9 发布卡片：给人工发布时照着抄的名称/简介/标签/封面/时间
     card = os.path.join(d, '发布卡片.md')
